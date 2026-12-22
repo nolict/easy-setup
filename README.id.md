@@ -104,7 +104,7 @@ Installer mendeteksi CLI yang didukung di mesinmu lalu membuka selektor interakt
     [ ] OpenCode            binary: opencode, config: ~/.config/opencode
 ```
 
-Gunakan `↑`/`↓` untuk berpindah, `Space` untuk memilih, `A` untuk memilih atau menghapus semua, dan `Enter` untuk memasang. Input seleksi dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`.
+Gunakan `↑`/`↓` untuk berpindah, `Space` untuk memilih, `A` untuk memilih atau menghapus semua, dan `Enter` untuk memasang. Input seleksi dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`. CLI yang sudah terpasang `easy-setup` ditandai `installed` berwarna hijau; memilihnya akan memperbarui skill di tempat.
 
 ### Instal non-interaktif
 

@@ -478,7 +478,7 @@ EOF
     die "No supported CLI detected. Use --cli <ids> to install explicitly."
   fi
 
-  local n=${#detected[@]} selected=() idx=0 i key msg="" lines=0 first=1 all_on count
+  local n=${#detected[@]} selected=() idx=0 i key msg="" lines=0 first=1 all_on count cols label_w label_max avail note note_show used rem
   for ((i = 0; i < n; i++)); do
     selected[$i]=0
   done
@@ -491,40 +491,82 @@ EOF
   CURSOR_HIDDEN=1
 
   while :; do
+    cols=$(terminal_columns)
+    label_w=18
+    label_max=$((cols - 11))
+    [ "$label_max" -lt "$label_w" ] && label_w=$label_max
+    [ "$label_w" -lt 6 ] && label_w=6
+    avail=$((cols - 11 - label_w))
+    [ "$avail" -lt 0 ] && avail=0
+
     if [ "$first" = 1 ]; then
       first=0
     else
-      printf '\033[%dA' "$lines"
+      printf '\033[%dA\r' "$lines"
     fi
     lines=0
 
     for ((i = 0; i < n; i++)); do
-      local did label note mark state cursor row_color
+      local did label row_color label_color mark mark_color cursor installed
       did="${detected[$i]}"
       label=$(target_label "$did")
       note=$(detection_note "$did")
       if [ "${selected[$i]}" = 1 ]; then
         mark="[x]"
-        state="$GREEN"
+        mark_color="$GREEN"
       else
         mark="[ ]"
-        state="$DIM"
+        mark_color="$DIM"
       fi
       if [ "$i" = "$idx" ]; then
         cursor=">"
         row_color="${CYAN}${BOLD}"
+        label_color="$BOLD"
       else
         cursor=" "
         row_color=""
+        label_color=""
       fi
-      printf '\033[2K  %s%s%s %s%s%s %-18s %s%s%s\n' "$row_color" "$cursor" "$RESET" "$state" "$mark" "$RESET" "$label" "$DIM" "$note" "$RESET"
+
+      label="${label:0:$label_w}"
+      while [ "${#label}" -lt "$label_w" ]; do
+        label="${label} "
+      done
+
+      printf '\033[2K  %s%s%s %s%s%s %s%s%s' \
+        "$row_color" "$cursor" "$RESET" \
+        "$mark_color" "$mark" "$RESET" \
+        "$label_color" "$label" "$RESET"
+
+      installed=0
+      if is_installed_target "$did"; then
+        installed=1
+      fi
+
+      if [ "$installed" = 1 ]; then
+        if [ "$avail" -ge 12 ]; then
+          printf '   %sinstalled%s' "$GREEN" "$RESET"
+          rem=$((avail - 12))
+          if [ "$rem" -ge 4 ]; then
+            note_show="${note:0:$rem}"
+            printf '%s · %s%s' "$DIM" "$note_show" "$RESET"
+          fi
+        fi
+      elif [ "$avail" -gt 0 ]; then
+        note_show="${note:0:$avail}"
+        printf '   %s%s%s' "$DIM" "$note_show" "$RESET"
+      fi
+
+      printf '\n'
       lines=$((lines + 1))
     done
 
     if [ -n "$msg" ]; then
       printf '\033[2K  %s%s%s\n' "$YELLOW" "$msg" "$RESET"
-      lines=$((lines + 1))
+    else
+      printf '\033[2K\n'
     fi
+    lines=$((lines + 1))
 
     key=$(read_key)
     msg=""
@@ -589,6 +631,27 @@ EOF
   done
 }
 
+is_installed_target() {
+  local dest
+  dest=$(target_dest "$1")
+  [ -e "$dest" ] && is_ours "$dest"
+}
+
+terminal_columns() {
+  local cols=""
+  if [ -n "$TTY_DEVICE" ]; then
+    cols=$(stty size <"$TTY_DEVICE" 2>/dev/null | awk '{print $2}' || true)
+  fi
+  if [ -z "$cols" ]; then
+    cols=$(tput cols 2>/dev/null || true)
+  fi
+  case "$cols" in
+    ''|*[!0-9]*) cols="${COLUMNS:-80}" ;;
+  esac
+  [ "$cols" -ge 20 ] 2>/dev/null || cols=80
+  printf '%s' "$cols"
+}
+
 detection_brief() {
   local id="$1"
   if detect_target "$id"; then
@@ -605,10 +668,17 @@ detection_brief() {
 }
 
 print_target_list() {
-  printf '%-10s %-20s %-16s %s\n' "ID" "CLI" "DETECTED" "DESTINATION"
-  local id
+  printf '%-10s %-20s %-16s %-10s %s\n' "ID" "CLI" "DETECTED" "STATUS" "DESTINATION"
+  local id status status_color
   while IFS= read -r id; do
-    printf '%-10s %-20s %-16s %s\n' "$id" "$(target_label "$id")" "$(detection_brief "$id")" "$(display_path "$(target_dest "$id")")"
+    if is_installed_target "$id"; then
+      status="installed"
+      status_color="$GREEN"
+    else
+      status="-"
+      status_color=""
+    fi
+    printf '%-10s %-20s %-16s %s%-10s%s %s\n' "$id" "$(target_label "$id")" "$(detection_brief "$id")" "$status_color" "$status" "$RESET" "$(display_path "$(target_dest "$id")")"
   done <<EOF
 $(target_ids)
 EOF

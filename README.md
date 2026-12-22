@@ -104,7 +104,7 @@ The installer detects supported CLIs on your machine and opens an interactive se
     [ ] OpenCode            binary: opencode, config: ~/.config/opencode
 ```
 
-Use `↑`/`↓` to move, `Space` to toggle, `A` to select or clear all, and `Enter` to install. Selection is read from `/dev/tty`, so it works when the script is piped through `bash`.
+Use `↑`/`↓` to move, `Space` to toggle, `A` to select or clear all, and `Enter` to install. Selection is read from `/dev/tty`, so it works when the script is piped through `bash`. CLIs that already have `easy-setup` installed are marked `installed` in green; selecting one updates it in place.
 
 ### Non-interactive install
 
