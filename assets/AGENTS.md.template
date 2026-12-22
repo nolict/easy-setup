@@ -1,0 +1,44 @@
+# AGENTS.md
+<!-- Write in the language of the user's request. Replace all <...>; delete sections that do not apply. -->
+
+Instructions for AI coding agents working in this repository. Read this file first, then the rules and docs it links to.
+
+## Project overview
+- **Purpose:** <...>
+- **Stack:** <language, framework, database, test runner - from installed versions>
+- **Package manager:** <...>
+
+Repository map:
+| Path | Purpose |
+|------|---------|
+| `<path>` | <...> |
+
+## Commands
+Use real commands from the manifest; do not invent missing scripts.
+| Task | Command |
+|------|---------|
+| install | `<...>` |
+| dev | `<...>` |
+| test | `<...>` |
+| lint | `<...>` |
+| typecheck | `<...>` |
+| build | `<...>` |
+
+## Constraints
+### MUST
+- <...>
+
+### NEVER
+- <...>
+
+## Definition of Done
+1. <...>
+
+## Rules and skills
+- Always rules: <links>
+- Scoped rules: <links + file globs>
+- On-demand rules: <links + when to read>
+- Skills: <links + when to use>
+
+## Documentation
+- <README / docs / ADR links>
