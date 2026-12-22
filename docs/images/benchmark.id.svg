@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Jejak context: easy-setup vs agent-initiator</title>
+  <desc id="desc">Pengukuran statis: base setup agent-initiator memuat sekitar 6,4 ribu token sebelum tugas pertama dan menulis 32 file template tetap per repositori. easy-setup memuat sekitar 2,1 ribu token dan tidak memaksakan file template, menghasilkan docs sesuai kebutuhan.</desc>
+  <rect x="0" y="0" width="960" height="500" rx="16" fill="#F8FAFC"/>
+  <rect x="0.5" y="0.5" width="959" height="499" rx="15.5" fill="none" stroke="#E2E8F0"/>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="40" y="44" font-size="20" font-weight="700" fill="#0F172A">Jejak context: easy-setup vs agent-initiator</text>
+    <text x="40" y="66" font-size="13" fill="#64748B">Pengukuran statis file yang dimuat sebelum tugas pertama (token ≈ byte / 4)</text>
+
+    <!-- Legend -->
+    <rect x="706" y="30" width="12" height="12" rx="3" fill="#64748B"/>
+    <text x="724" y="41" font-size="11.5" fill="#334155">agent-initiator</text>
+    <rect x="820" y="30" width="12" height="12" rx="3" fill="#0F766E"/>
+    <text x="838" y="41" font-size="11.5" fill="#334155">easy-setup</text>
+
+    <!-- Panel A -->
+    <rect x="40" y="92" width="880" height="176" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="60" y="120" font-size="13" font-weight="700" fill="#0F172A">Sebelum tugas pertama</text>
+    <text x="60" y="138" font-size="11" fill="#64748B">Context yang dimuat saat sesi mulai dan sebelum kerja dimulai</text>
+
+    <!-- grid -->
+    <g stroke="#E2E8F0" stroke-width="1">
+      <line x1="270" y1="150" x2="270" y2="250"/>
+      <line x1="432" y1="150" x2="432" y2="250"/>
+      <line x1="594" y1="150" x2="594" y2="250"/>
+      <line x1="756" y1="150" x2="756" y2="250"/>
+      <line x1="890" y1="150" x2="890" y2="250"/>
+    </g>
+    <g font-size="10" fill="#94A3B8" text-anchor="middle">
+      <text x="270" y="264">0</text>
+      <text x="432" y="264">2k</text>
+      <text x="594" y="264">4k</text>
+      <text x="756" y="264">6k</text>
+      <text x="890" y="264">8k token</text>
+    </g>
+
+    <!-- agent-initiator row -->
+    <text x="60" y="178" font-size="12.5" font-weight="600" fill="#0F172A">agent-initiator</text>
+    <text x="60" y="194" font-size="10.5" fill="#64748B">AGENTS.md + 7 always rules</text>
+    <rect x="270" y="166" width="501" height="26" rx="6" fill="#64748B"/>
+    <text x="783" y="183" font-size="12" font-weight="700" fill="#334155">6,4k token</text>
+    <text x="783" y="198" font-size="10.5" fill="#64748B">25,6 KB</text>
+
+    <!-- easy-setup row -->
+    <text x="60" y="222" font-size="12.5" font-weight="600" fill="#0F172A">easy-setup</text>
+    <text x="60" y="238" font-size="10.5" fill="#64748B">SKILL.md, referensi sesuai kebutuhan</text>
+    <rect x="270" y="210" width="166" height="26" rx="6" fill="#0F766E"/>
+    <text x="448" y="227" font-size="12" font-weight="700" fill="#0F766E">2,1k token</text>
+    <text x="448" y="242" font-size="10.5" fill="#64748B">8,5 KB</text>
+
+    <!-- Panel B -->
+    <rect x="40" y="286" width="880" height="150" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="60" y="314" font-size="13" font-weight="700" fill="#0F172A">File template tetap yang ditulis ke setiap repositori</text>
+    <text x="60" y="332" font-size="11" fill="#64748B">File wajib dari base preset, di luar halaman wiki</text>
+
+    <g stroke="#E2E8F0" stroke-width="1">
+      <line x1="270" y1="344" x2="270" y2="416"/>
+      <line x1="373" y1="344" x2="373" y2="416"/>
+      <line x1="477" y1="344" x2="477" y2="416"/>
+      <line x1="580" y1="344" x2="580" y2="416"/>
+      <line x1="684" y1="344" x2="684" y2="416"/>
+      <line x1="787" y1="344" x2="787" y2="416"/>
+      <line x1="890" y1="344" x2="890" y2="416"/>
+    </g>
+    <g font-size="10" fill="#94A3B8" text-anchor="middle">
+      <text x="270" y="431">0</text>
+      <text x="373" y="431">8</text>
+      <text x="477" y="431">16</text>
+      <text x="580" y="431">24</text>
+      <text x="684" y="431">32</text>
+      <text x="787" y="431">40</text>
+      <text x="890" y="431">48 file</text>
+    </g>
+
+    <text x="60" y="371" font-size="12.5" font-weight="600" fill="#0F172A">agent-initiator</text>
+    <text x="60" y="387" font-size="10.5" fill="#64748B">rules, skills, mirror, file entri</text>
+    <rect x="270" y="360" width="413" height="26" rx="6" fill="#64748B"/>
+    <text x="695" y="377" font-size="12" font-weight="700" fill="#334155">32 file</text>
+    <text x="695" y="392" font-size="10.5" fill="#64748B">plus halaman wiki</text>
+
+    <text x="60" y="411" font-size="12.5" font-weight="600" fill="#0F172A">easy-setup</text>
+    <text x="60" y="427" font-size="10.5" fill="#64748B">file docs-first sesuai project</text>
+    <circle cx="274" cy="409" r="4" fill="#0F766E"/>
+    <text x="288" y="413" font-size="12" font-weight="700" fill="#0F766E">0 file template tetap</text>
+
+    <text x="40" y="468" font-size="10.5" fill="#64748B">Referensi: base preset RedLucky/agent-initiator (14 rules, 8 skills, 8 mirror .claude, AGENTS.md, CLAUDE.md) + 7 always rules.</text>
+    <text x="40" y="484" font-size="10.5" fill="#64748B">easy-setup: biaya aktivasi SKILL.md (8.5 KB); referensi dimuat hanya untuk fase aktif. Pengukuran file statis, bukan uji model.</text>
+  </g>
+</svg>

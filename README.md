@@ -1,4 +1,20 @@
-# easy-setup
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-light.svg">
+    <img src="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-light.svg" alt="easy-setup" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <code>curl -fsSL https://raw.githubusercontent.com/nolict/easy-setup/main/install.sh | bash</code>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> · <a href="#supported-clis">Supported CLIs</a> · <a href="#benchmark">Benchmark</a> · <a href="#what-is-included">What's included</a> · <a href="README.id.md">Bahasa Indonesia</a>
+</p>
+
+---
 
 **An AI Agent Skill that builds or repairs the foundation of a software project, with docs first and verification that is actually run.**
 
@@ -14,7 +30,7 @@ Works with OMP, OpenCode, Claude Code, Codex CLI, Cursor, Gemini CLI, and GitHub
 - **Right-sized, not template-heavy.** No forced wiki, no placeholder pages, no speculative abstractions. Docs follow Diátaxis and only what the project needs is created.
 - **Evidence over claims.** Every test, build, or lint result comes from a command actually executed. Unverified items are reported as unverified.
 - **Version-matched guidance.** Stack and dependency versions come from manifests and lockfiles, and official documentation for those versions is used instead of memory.
-- **Language adaptive.** The skill replies and writes project docs in the language of the user's request, while keeping code, paths, and identifiers unchanged.
+- **Language adaptive.** The skill replies and writes project docs in the language of the user's request, while keeping code, paths, and identifiers unchanged. This README is available in [English](README.md) and [Bahasa Indonesia](README.id.md).
 
 ## How it works
 
@@ -71,7 +87,7 @@ Notes:
 - Codex CLI reads user skills from `~/.agents/skills`. Cursor and Gemini CLI read project `.agents/skills` as a compatibility alias; their user-level paths are installed above.
 - The installer never overwrites an existing `easy-setup` directory unless its `SKILL.md` declares `name: easy-setup`.
 
-## Installation
+## Install
 
 ### Quick install (curl)
 

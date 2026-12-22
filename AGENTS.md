@@ -17,10 +17,11 @@ Instructions for AI coding agents working in **easy-setup**.
 | `SKILL.md` | Skill entry point; keep concise (< 500 lines, target <= 12 KiB) |
 | `references/` | Phase-specific detail loaded on demand |
 | `assets/` | Templates used by the skill (`AGENTS.md`, ADR, README, SKILL) |
-| `docs/images/` | README diagrams (workflow and benchmark) |
+| `docs/images/` | README banners and diagrams (workflow and benchmark, English and Indonesian) |
 | `install.sh` | Multi-CLI installer with detection, interactive selection, and flags |
 | `scripts/validate.sh` | Local validation for installer syntax, skill frontmatter, and referenced files |
-| `README.md` | Public documentation, install instructions, benchmark |
+| `README.md` | Public documentation in English, install instructions, benchmark |
+| `README.id.md` | Indonesian translation of the README; keep in sync with `README.md` |
 
 ## Constraints
 
@@ -31,7 +32,8 @@ Instructions for AI coding agents working in **easy-setup**.
 - Use only real, verifiable commands in docs and reports; never invent test results.
 - Preserve existing user files in `install.sh`: refuse to overwrite or remove a directory whose `SKILL.md` is not `easy-setup`.
 - Support non-interactive use and pipe installation (`curl ... | bash -s -- ...`).
-- Update `README.md` when installation behavior, supported CLIs, or benchmark numbers change.
+- Update `README.md` and `README.id.md` when installation behavior, supported CLIs, or benchmark numbers change; keep both in sync.
+- Keep the README header banner images in `docs/images/` (light and dark, English and Indonesian) matching the `easy-setup` brand.
 - Keep claims in `README.md` backed by measured evidence or marked as estimates.
 
 ### NEVER
@@ -58,7 +60,7 @@ Instructions for AI coding agents working in **easy-setup**.
 2. `./scripts/validate.sh` passes after edits to the skill or installer.
 3. `./install.sh --list` and `--dry-run --all` run cleanly.
 4. Skill frontmatter and referenced files validated after skill edits.
-5. README updated if user-facing behavior or measurements changed.
+5. README updated (English and Indonesian) if user-facing behavior or measurements changed.
 
 ## Git workflow
 
