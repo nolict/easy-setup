@@ -17,7 +17,6 @@ CLI_LIST=""
 NO_COLOR_FLAG="${NO_COLOR:-}"
 
 TMP_ROOT=""
-CURSOR_HIDDEN=0
 TTY_DEVICE=""
 SCRIPT_DIR=""
 
@@ -57,9 +56,6 @@ ok() {
 }
 
 cleanup() {
-  if [ "$CURSOR_HIDDEN" = 1 ] && [ -t 1 ]; then
-    printf '\033[?25h'
-  fi
   if [ -n "$TMP_ROOT" ] && [ -d "$TMP_ROOT" ]; then
     rm -rf "$TMP_ROOT"
   fi
@@ -431,206 +427,130 @@ EOF
   [ "${#SELECTED_IDS[@]}" -gt 0 ] || die "No supported CLI detected. Use --cli <ids> to install explicitly."
 }
 
-read_key() {
-  local k rest
-  if ! IFS= read -rsn1 k <&3; then
-    printf 'EOF'
-    return 0
-  fi
-  case "$k" in
-    "")
-      printf 'ENTER' ;;
-    $'\r'|$'\n')
-      printf 'ENTER' ;;
-    ' ')
-      printf 'SPACE' ;;
-    a|A)
-      printf 'ALL' ;;
-    q|Q)
-      printf 'QUIT' ;;
-    $'\x1b')
-      IFS= read -rsn2 -t 1 rest <&3 || rest=""
-      case "$rest" in
-        "[A"|"OA") printf 'UP' ;;
-        "[B"|"OB") printf 'DOWN' ;;
-        *) printf 'ESC' ;;
-      esac ;;
-    *)
-      printf 'OTHER' ;;
-  esac
-}
-
 interactive_select() {
   if [ -z "$TTY_DEVICE" ]; then
     die "No interactive terminal available. Use --all or --cli <ids>."
   fi
 
-  local detected=() id
+  local ids=() id i key line token cols label_w label_max avail note note_show tag tag_color rem msg n
+
   while IFS= read -r id; do
-    detected[${#detected[@]}]="$id"
+    ids[${#ids[@]}]="$id"
   done <<EOF
 $(target_ids)
 EOF
+  n=${#ids[@]}
 
-  local n=${#detected[@]} selected=() idx=0 i key msg="" lines=0 first=1 all_on count cols label_w label_max avail note note_show tag tag_color rem
+  cols=$(terminal_columns)
+  label_w=18
+  [ "$cols" -lt 66 ] && label_w=12
+  label_max=$((cols - 11))
+  [ "$label_max" -lt "$label_w" ] && label_w=$label_max
+  [ "$label_w" -lt 6 ] && label_w=6
+  avail=$((cols - 9 - label_w))
+  [ "$avail" -lt 0 ] && avail=0
+
+  printf '\n  %s%sSelect target CLIs%s\n\n' "$BOLD" "$CYAN" "$RESET"
+
   for ((i = 0; i < n; i++)); do
-    selected[$i]=0
-  done
-
-  printf '\n'
-  printf '  %s%sSelect target CLIs%s  %sspace toggle · enter confirm · a all · q cancel%s\n\n' "$BOLD" "$CYAN" "$RESET" "$DIM" "$RESET"
-
-  exec 3<"$TTY_DEVICE" || die "Cannot open terminal for interactive selection"
-  printf '\033[?25l'
-  CURSOR_HIDDEN=1
-
-  while :; do
-    cols=$(terminal_columns)
-    label_w=18
-    [ "$cols" -lt 66 ] && label_w=12
-    label_max=$((cols - 11))
-    [ "$label_max" -lt "$label_w" ] && label_w=$label_max
-    [ "$label_w" -lt 6 ] && label_w=6
-    avail=$((cols - 12 - label_w))
-    [ "$avail" -lt 0 ] && avail=0
-
-    if [ "$first" = 1 ]; then
-      first=0
+    local did label padded
+    did="${ids[$i]}"
+    label=$(target_label "$did")
+    note=$(detection_note "$did")
+    if is_installed_target "$did"; then
+      tag="installed"
+      tag_color="$GREEN"
     else
-      printf '\033[%dA\r' "$lines"
+      tag="not installed"
+      tag_color="$DIM"
     fi
-    lines=0
 
-    for ((i = 0; i < n; i++)); do
-      local did label row_color label_color mark mark_color cursor installed
-      did="${detected[$i]}"
-      label=$(target_label "$did")
-      note=$(detection_note "$did")
-      if [ "${selected[$i]}" = 1 ]; then
-        mark="[x]"
-        mark_color="$GREEN"
-      else
-        mark="[ ]"
-        mark_color="$DIM"
-      fi
-      if [ "$i" = "$idx" ]; then
-        cursor=">"
-        row_color="${CYAN}${BOLD}"
-        label_color="$BOLD"
-      else
-        cursor=" "
-        row_color=""
-        label_color=""
-      fi
-
-      label="${label:0:$label_w}"
-      while [ "${#label}" -lt "$label_w" ]; do
-        label="${label} "
-      done
-
-      printf '\033[2K  %s%s%s %s%s%s %s%s%s' \
-        "$row_color" "$cursor" "$RESET" \
-        "$mark_color" "$mark" "$RESET" \
-        "$label_color" "$label" "$RESET"
-
-      installed=0
-      if is_installed_target "$did"; then
-        installed=1
-      fi
-
-      if [ "$installed" = 1 ]; then
-        tag="installed"
-        tag_color="$GREEN"
-      else
-        tag="not installed"
-        tag_color="$DIM"
-      fi
-
-      if [ "$avail" -gt 0 ]; then
-        if [ "${#tag}" -le "$avail" ]; then
-          printf '   %s%s%s' "$tag_color" "$tag" "$RESET"
-          rem=$((avail - ${#tag}))
-          if [ "$rem" -ge 4 ]; then
-            note_show="${note:0:$((rem - 3))}"
-            printf '%s · %s%s' "$DIM" "$note_show" "$RESET"
-          fi
-        else
-          printf '   %s%s%s' "$tag_color" "${tag:0:$avail}" "$RESET"
-        fi
-      fi
-
-      printf '\n'
-      lines=$((lines + 1))
+    padded="${label:0:$label_w}"
+    while [ "${#padded}" -lt "$label_w" ]; do
+      padded="${padded} "
     done
 
-    if [ -n "$msg" ]; then
-      printf '\033[2K  %s%s%s\n' "$YELLOW" "$msg" "$RESET"
-    else
-      printf '\033[2K\n'
+    printf '  %s%d)%s %s%s%s' "$BOLD" "$((i + 1))" "$RESET" "$BOLD" "$padded" "$RESET"
+    if [ "$avail" -gt 0 ]; then
+      if [ "${#tag}" -le "$avail" ]; then
+        printf '   %s%s%s' "$tag_color" "$tag" "$RESET"
+        rem=$((avail - ${#tag}))
+        if [ "$rem" -ge 4 ]; then
+          note_show="${note:0:$((rem - 3))}"
+          printf '%s · %s%s' "$DIM" "$note_show" "$RESET"
+        fi
+      else
+        printf '   %s%s%s' "$tag_color" "${tag:0:$avail}" "$RESET"
+      fi
     fi
-    lines=$((lines + 1))
+    printf '\n'
+  done
 
-    key=$(read_key)
+  exec 3<"$TTY_DEVICE" || die "Cannot open terminal for interactive selection"
+  msg=""
+
+  while :; do
+    if [ -n "$msg" ]; then
+      printf '  %s%s%s\n' "$YELLOW" "$msg" "$RESET"
+    fi
+    printf '\n  %sEnter CLI numbers separated by spaces (e.g. 1 3). a = all · q = cancel%s\n' "$DIM" "$RESET"
+    printf '  %s>%s ' "$CYAN" "$RESET"
+
+    if ! IFS= read -r line <&3; then
+      exec 3<&-
+      printf '\n'
+      die "Cancelled."
+    fi
     msg=""
+    line=$(printf '%s' "$line" | tr -d '\r' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
 
-    case "$key" in
-      UP)
-        [ "$idx" -gt 0 ] && idx=$((idx - 1))
-        ;;
-      DOWN)
-        [ "$idx" -lt $((n - 1)) ] && idx=$((idx + 1))
-        ;;
-      SPACE)
-        if [ "${selected[$idx]}" = 1 ]; then
-          selected[$idx]=0
-        else
-          selected[$idx]=1
-        fi
-        ;;
-      ALL)
-        all_on=1
-        for ((i = 0; i < n; i++)); do
-          [ "${selected[$i]}" = 1 ] || all_on=0
-        done
-        for ((i = 0; i < n; i++)); do
-          if [ "$all_on" = 1 ]; then
-            selected[$i]=0
-          else
-            selected[$i]=1
-          fi
-        done
-        ;;
-      ENTER)
-        count=0
-        for ((i = 0; i < n; i++)); do
-          [ "${selected[$i]}" = 1 ] && count=$((count + 1))
-        done
-        if [ "$count" -eq 0 ]; then
-          msg="Select at least one CLI (space to toggle)."
-          continue
-        fi
-        break
-        ;;
-      QUIT|EOF)
-        printf '\033[?25h'
-        CURSOR_HIDDEN=0
+    case "$line" in
+      q|Q|quit|QUIT|exit)
         exec 3<&-
         printf '\n'
         die "Cancelled."
         ;;
+      a|A|all|ALL)
+        for ((i = 0; i < n; i++)); do
+          add_selected "${ids[$i]}"
+        done
+        break
+        ;;
+      "")
+        msg="Enter at least one CLI number (or 'a' for all)."
+        continue
+        ;;
     esac
+
+    local error=0
+    for token in $(printf '%s' "$line" | tr ',' ' '); do
+      case "$token" in
+        ''|*[!0-9]*)
+          error=1
+          break
+          ;;
+      esac
+      if [ "$token" -lt 1 ] || [ "$token" -gt "$n" ]; then
+        error=1
+        break
+      fi
+      add_selected "${ids[$((token - 1))]}"
+    done
+
+    if [ "$error" = 1 ]; then
+      SELECTED_IDS=()
+      msg="Invalid input. Use numbers 1-${n} separated by spaces."
+      continue
+    fi
+
+    if [ "${#SELECTED_IDS[@]}" -gt 0 ]; then
+      break
+    fi
+    msg="Invalid input. Use numbers 1-${n} separated by spaces."
   done
 
-  printf '\033[?25h'
-  CURSOR_HIDDEN=0
   exec 3<&-
   printf '\n'
-
-  for ((i = 0; i < n; i++)); do
-    if [ "${selected[$i]}" = 1 ]; then
-      add_selected "${detected[$i]}"
-    fi
-  done
 }
 
 is_installed_target() {

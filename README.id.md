@@ -98,18 +98,21 @@ curl -fsSL https://raw.githubusercontent.com/nolict/easy-setup/main/install.sh |
 Installer mendeteksi CLI yang didukung di mesinmu lalu membuka selektor interaktif:
 
 ```text
-  Select target CLIs  space toggle · enter confirm · a all · q cancel
+  Select target CLIs
 
-  > [ ] OMP                  installed · binary: omp, config: ~/.omp
-    [ ] OpenCode             not installed · binary: opencode, config: ~/.config/opencode
-    [ ] Claude Code          not installed · config: ~/.claude
-    [ ] Codex CLI            not installed · not detected
-    [ ] Cursor               not installed · not detected
-    [ ] Gemini CLI           not installed · not detected
-    [ ] GitHub Copilot CLI   not installed · not detected
+  1) OMP                  installed      binary: omp, config: ~/.omp
+  2) OpenCode             not installed  binary: opencode, config: ~/.config/opencode
+  3) Claude Code          not installed  config: ~/.claude
+  4) Codex CLI            not installed  not detected
+  5) Cursor               not installed  not detected
+  6) Gemini CLI           not installed  not detected
+  7) GitHub Copilot CLI   not installed  not detected
+
+  Enter CLI numbers separated by spaces (e.g. 1 3). a = all · q = cancel
+  >
 ```
 
-Selektor menampilkan semua CLI yang didukung. Tiap baris menunjukkan apakah `easy-setup` sudah `installed` (hijau) atau `not installed`, diikuti info deteksi (`binary`, `config`, atau `not detected`). Gunakan `↑`/`↓` untuk berpindah, `Space` untuk memilih, `A` untuk memilih atau menghapus semua, dan `Enter` untuk memasang. Input seleksi dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`. Memilih CLI yang sudah terpasang akan memperbarui skill di tempat.
+Ketik nomor CLI dipisahkan spasi lalu tekan `Enter`; `a` memilih semua dan `q` membatalkan. Input dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`. Daftar selalu menampilkan semua CLI yang didukung beserta status install (`installed` hijau atau `not installed`) dan info deteksi (`binary`, `config`, atau `not detected`). Memilih CLI yang sudah terpasang akan memperbarui skill di tempat.
 
 ### Instal non-interaktif
 

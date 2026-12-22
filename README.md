@@ -98,18 +98,21 @@ curl -fsSL https://raw.githubusercontent.com/nolict/easy-setup/main/install.sh |
 The installer detects supported CLIs on your machine and opens an interactive selector:
 
 ```text
-  Select target CLIs  space toggle · enter confirm · a all · q cancel
+  Select target CLIs
 
-  > [ ] OMP                  installed · binary: omp, config: ~/.omp
-    [ ] OpenCode             not installed · binary: opencode, config: ~/.config/opencode
-    [ ] Claude Code          not installed · config: ~/.claude
-    [ ] Codex CLI            not installed · not detected
-    [ ] Cursor               not installed · not detected
-    [ ] Gemini CLI           not installed · not detected
-    [ ] GitHub Copilot CLI   not installed · not detected
+  1) OMP                  installed      binary: omp, config: ~/.omp
+  2) OpenCode             not installed  binary: opencode, config: ~/.config/opencode
+  3) Claude Code          not installed  config: ~/.claude
+  4) Codex CLI            not installed  not detected
+  5) Cursor               not installed  not detected
+  6) Gemini CLI           not installed  not detected
+  7) GitHub Copilot CLI   not installed  not detected
+
+  Enter CLI numbers separated by spaces (e.g. 1 3). a = all · q = cancel
+  >
 ```
 
-The selector lists every supported CLI. Each row shows whether `easy-setup` is already `installed` (green) or `not installed`, followed by detection info (`binary`, `config`, or `not detected`). Use `↑`/`↓` to move, `Space` to toggle, `A` to select or clear all, and `Enter` to install. Selection is read from `/dev/tty`, so it works when the script is piped through `bash`. Selecting an installed CLI updates it in place.
+Type CLI numbers separated by spaces and press `Enter`; `a` selects all and `q` cancels. Input is read from `/dev/tty`, so it works when the script is piped through `bash`. The list always shows every supported CLI with its install status (`installed` in green or `not installed`) and detection info (`binary`, `config`, or `not detected`). Selecting an installed CLI updates it in place.
 
 ### Non-interactive install
 
