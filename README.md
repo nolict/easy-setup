@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-light.svg">
-    <img src="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/banner-light.svg" alt="easy-setup" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/title-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/title-light.svg">
+    <img src="https://raw.githubusercontent.com/nolict/easy-setup/main/docs/images/title-light.svg" alt="easy-setup" width="100%" />
   </picture>
 </p>
 

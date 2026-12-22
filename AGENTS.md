@@ -17,7 +17,7 @@ Instructions for AI coding agents working in **easy-setup**.
 | `SKILL.md` | Skill entry point; keep concise (< 500 lines, target <= 12 KiB) |
 | `references/` | Phase-specific detail loaded on demand |
 | `assets/` | Templates used by the skill (`AGENTS.md`, ADR, README, SKILL) |
-| `docs/images/` | README banners and diagrams (workflow and benchmark, English and Indonesian) |
+| `docs/images/` | README wordmark (`title-light/dark.svg`) and diagrams (workflow and benchmark, English and Indonesian) |
 | `install.sh` | Multi-CLI installer with detection, interactive selection, and flags |
 | `scripts/validate.sh` | Local validation for installer syntax, skill frontmatter, and referenced files |
 | `README.md` | Public documentation in English, install instructions, benchmark |
@@ -33,7 +33,7 @@ Instructions for AI coding agents working in **easy-setup**.
 - Preserve existing user files in `install.sh`: refuse to overwrite or remove a directory whose `SKILL.md` is not `easy-setup`.
 - Support non-interactive use and pipe installation (`curl ... | bash -s -- ...`).
 - Update `README.md` and `README.id.md` when installation behavior, supported CLIs, or benchmark numbers change; keep both in sync.
-- Keep the README header banner images in `docs/images/` (light and dark, English and Indonesian) matching the `easy-setup` brand.
+- Keep the README header wordmark images in `docs/images/` (`title-light.svg`, `title-dark.svg`) plain and transparent, matching the `easy-setup` brand.
 - Keep claims in `README.md` backed by measured evidence or marked as estimates.
 
 ### NEVER
