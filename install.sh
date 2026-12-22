@@ -467,18 +467,12 @@ interactive_select() {
 
   local detected=() id
   while IFS= read -r id; do
-    if detect_target "$id"; then
-      detected[${#detected[@]}]="$id"
-    fi
+    detected[${#detected[@]}]="$id"
   done <<EOF
 $(target_ids)
 EOF
 
-  if [ "${#detected[@]}" -eq 0 ]; then
-    die "No supported CLI detected. Use --cli <ids> to install explicitly."
-  fi
-
-  local n=${#detected[@]} selected=() idx=0 i key msg="" lines=0 first=1 all_on count cols label_w label_max avail note note_show used rem
+  local n=${#detected[@]} selected=() idx=0 i key msg="" lines=0 first=1 all_on count cols label_w label_max avail note note_show tag tag_color rem
   for ((i = 0; i < n; i++)); do
     selected[$i]=0
   done
@@ -493,10 +487,11 @@ EOF
   while :; do
     cols=$(terminal_columns)
     label_w=18
+    [ "$cols" -lt 66 ] && label_w=12
     label_max=$((cols - 11))
     [ "$label_max" -lt "$label_w" ] && label_w=$label_max
     [ "$label_w" -lt 6 ] && label_w=6
-    avail=$((cols - 11 - label_w))
+    avail=$((cols - 12 - label_w))
     [ "$avail" -lt 0 ] && avail=0
 
     if [ "$first" = 1 ]; then
@@ -544,17 +539,24 @@ EOF
       fi
 
       if [ "$installed" = 1 ]; then
-        if [ "$avail" -ge 12 ]; then
-          printf '   %sinstalled%s' "$GREEN" "$RESET"
-          rem=$((avail - 12))
+        tag="installed"
+        tag_color="$GREEN"
+      else
+        tag="not installed"
+        tag_color="$DIM"
+      fi
+
+      if [ "$avail" -gt 0 ]; then
+        if [ "${#tag}" -le "$avail" ]; then
+          printf '   %s%s%s' "$tag_color" "$tag" "$RESET"
+          rem=$((avail - ${#tag}))
           if [ "$rem" -ge 4 ]; then
-            note_show="${note:0:$rem}"
+            note_show="${note:0:$((rem - 3))}"
             printf '%s · %s%s' "$DIM" "$note_show" "$RESET"
           fi
+        else
+          printf '   %s%s%s' "$tag_color" "${tag:0:$avail}" "$RESET"
         fi
-      elif [ "$avail" -gt 0 ]; then
-        note_show="${note:0:$avail}"
-        printf '   %s%s%s' "$DIM" "$note_show" "$RESET"
       fi
 
       printf '\n'
@@ -668,17 +670,17 @@ detection_brief() {
 }
 
 print_target_list() {
-  printf '%-10s %-20s %-16s %-10s %s\n' "ID" "CLI" "DETECTED" "STATUS" "DESTINATION"
+  printf '%-10s %-20s %-16s %-14s %s\n' "ID" "CLI" "DETECTED" "STATUS" "DESTINATION"
   local id status status_color
   while IFS= read -r id; do
     if is_installed_target "$id"; then
       status="installed"
       status_color="$GREEN"
     else
-      status="-"
+      status="not installed"
       status_color=""
     fi
-    printf '%-10s %-20s %-16s %s%-10s%s %s\n' "$id" "$(target_label "$id")" "$(detection_brief "$id")" "$status_color" "$status" "$RESET" "$(display_path "$(target_dest "$id")")"
+    printf '%-10s %-20s %-16s %s%-14s%s %s\n' "$id" "$(target_label "$id")" "$(detection_brief "$id")" "$status_color" "$status" "$RESET" "$(display_path "$(target_dest "$id")")"
   done <<EOF
 $(target_ids)
 EOF

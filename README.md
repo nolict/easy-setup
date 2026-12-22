@@ -100,11 +100,16 @@ The installer detects supported CLIs on your machine and opens an interactive se
 ```text
   Select target CLIs  space toggle · enter confirm · a all · q cancel
 
-  > [ ] OMP                 binary: omp, config: ~/.omp
-    [ ] OpenCode            binary: opencode, config: ~/.config/opencode
+  > [ ] OMP                  installed · binary: omp, config: ~/.omp
+    [ ] OpenCode             not installed · binary: opencode, config: ~/.config/opencode
+    [ ] Claude Code          not installed · config: ~/.claude
+    [ ] Codex CLI            not installed · not detected
+    [ ] Cursor               not installed · not detected
+    [ ] Gemini CLI           not installed · not detected
+    [ ] GitHub Copilot CLI   not installed · not detected
 ```
 
-Use `↑`/`↓` to move, `Space` to toggle, `A` to select or clear all, and `Enter` to install. Selection is read from `/dev/tty`, so it works when the script is piped through `bash`. CLIs that already have `easy-setup` installed are marked `installed` in green; selecting one updates it in place.
+The selector lists every supported CLI. Each row shows whether `easy-setup` is already `installed` (green) or `not installed`, followed by detection info (`binary`, `config`, or `not detected`). Use `↑`/`↓` to move, `Space` to toggle, `A` to select or clear all, and `Enter` to install. Selection is read from `/dev/tty`, so it works when the script is piped through `bash`. Selecting an installed CLI updates it in place.
 
 ### Non-interactive install
 
@@ -141,7 +146,7 @@ cd easy-setup
 | `--cli <ids>` | Comma-separated target list: `omp`, `opencode`, `claude`, `codex`, `cursor`, `gemini`, `copilot` |
 | `--dry-run`, `-n` | Show what would change without writing files |
 | `--uninstall` | Remove the skill from selected CLIs (only if it is `easy-setup`) |
-| `--list` | Show supported CLIs, detection status, and destinations |
+| `--list` | Show all supported CLIs with detection status, install status, and destinations |
 | `--no-color` | Disable colored output |
 | `-v`, `--version` | Print installer version |
 | `-h`, `--help` | Show help |

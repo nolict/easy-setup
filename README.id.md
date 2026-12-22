@@ -100,11 +100,16 @@ Installer mendeteksi CLI yang didukung di mesinmu lalu membuka selektor interakt
 ```text
   Select target CLIs  space toggle · enter confirm · a all · q cancel
 
-  > [ ] OMP                 binary: omp, config: ~/.omp
-    [ ] OpenCode            binary: opencode, config: ~/.config/opencode
+  > [ ] OMP                  installed · binary: omp, config: ~/.omp
+    [ ] OpenCode             not installed · binary: opencode, config: ~/.config/opencode
+    [ ] Claude Code          not installed · config: ~/.claude
+    [ ] Codex CLI            not installed · not detected
+    [ ] Cursor               not installed · not detected
+    [ ] Gemini CLI           not installed · not detected
+    [ ] GitHub Copilot CLI   not installed · not detected
 ```
 
-Gunakan `↑`/`↓` untuk berpindah, `Space` untuk memilih, `A` untuk memilih atau menghapus semua, dan `Enter` untuk memasang. Input seleksi dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`. CLI yang sudah terpasang `easy-setup` ditandai `installed` berwarna hijau; memilihnya akan memperbarui skill di tempat.
+Selektor menampilkan semua CLI yang didukung. Tiap baris menunjukkan apakah `easy-setup` sudah `installed` (hijau) atau `not installed`, diikuti info deteksi (`binary`, `config`, atau `not detected`). Gunakan `↑`/`↓` untuk berpindah, `Space` untuk memilih, `A` untuk memilih atau menghapus semua, dan `Enter` untuk memasang. Input seleksi dibaca dari `/dev/tty`, jadi tetap berfungsi saat script dialirkan melalui `bash`. Memilih CLI yang sudah terpasang akan memperbarui skill di tempat.
 
 ### Instal non-interaktif
 
@@ -141,7 +146,7 @@ cd easy-setup
 | `--cli <ids>` | Daftar target dipisahkan koma: `omp`, `opencode`, `claude`, `codex`, `cursor`, `gemini`, `copilot` |
 | `--dry-run`, `-n` | Tampilkan perubahan tanpa menulis file |
 | `--uninstall` | Hapus skill dari CLI yang dipilih (hanya jika skill-nya `easy-setup`) |
-| `--list` | Tampilkan CLI yang didukung, status deteksi, dan tujuan |
+| `--list` | Tampilkan semua CLI yang didukung dengan status deteksi, status install, dan tujuan |
 | `--no-color` | Matikan output berwarna |
 | `-v`, `--version` | Cetak versi installer |
 | `-h`, `--help` | Tampilkan bantuan |
